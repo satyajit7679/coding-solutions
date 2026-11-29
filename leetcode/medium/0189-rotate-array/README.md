@@ -51,28 +51,25 @@ rotate 2 steps to the right: [3,99,-1,-100]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms  
-**Memory:** 19.1 MB  
-**Submitted:** 2026-11-29T05:06:31.012Z  
+**Runtime:** 144 ms (beats 27.20%)  
+**Memory:** 34.6 MB (beats 96.94%)  
+**Submitted:** 2026-11-29T05:07:21.877Z  
 
 ```py
 class Solution:
     def rotate(self, nums: list[int], k: int) -> None:
-        """
-        Do not return anything, modify nums in-place instead.
-        """
         n = len(nums)
         k = k % n
-        for j in range(k):
-            last = nums[n - 1]
-            i = n - 1
-            while i > 0:
-                nums[i] = nums[i - 1]
-                i -= 1
 
-            nums[0] = last
+        def reverse(low, high):
+            while low < high:
+                nums[low], nums[high] = nums[high], nums[low]
+                low += 1
+                high -= 1
 
-        
+        reverse(0, n - 1)
+        reverse(0, k - 1)
+        reverse(k, n - 1)
 ```
 
 ---
