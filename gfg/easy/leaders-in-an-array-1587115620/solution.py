@@ -1,18 +1,15 @@
 class Solution:
     def leaders(self, arr):
         # code here
-        i = len(arr) - 2
-		id = len(arr) - 1
-		res = []
-		res.append(arr[id])
-		while i >= 0:
-			if arr[i] >= arr[id]:
-				res.append(arr[i])
-				id = i
-				i -= 1
-			else:
-			    i -= 1
-		res.reverse()
-		
-		return res
-        
+        n = len(arr)
+        res = []
+        res.append(arr[n - 1])
+        id = n - 1
+        i = n - 2
+        while i >= 0:
+            if arr[i] >= arr[id]:
+                res.append(arr[i])
+                id = i
+            i -= 1    
+        res.reverse()
+        return res
