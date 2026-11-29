@@ -50,8 +50,8 @@ The array has one each of 0, 1, and 2, arranged in-place in the order 0, 1, 2.
 
 **Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 19.2 MB (beats 78.47%)  
-**Submitted:** 2026-11-15T05:58:17.045Z  
+**Memory:** 19.1 MB (beats 88.66%)  
+**Submitted:** 2026-11-29T18:42:13.100Z  
 
 ```py
 class Solution:
@@ -62,20 +62,17 @@ class Solution:
         i = 0
         j = 0
         k = len(nums) - 1
-
         while j <= k:
             if nums[j] == 0:
-                nums[i], nums[j] = nums[j],nums[i]
+                nums[i],nums[j] = nums[j],nums[i]
                 i += 1
                 j += 1
+            elif nums[j] == 2:
+                nums[k],nums[j] = nums[j],nums[k]
+                k -= 1
             elif nums[j] == 1:
                 j += 1
-            else:
-                nums[j],nums[k] = nums[k],nums[j]
-                k -= 1
-                
-        return nums
-
+        
 ```
 
 ---
