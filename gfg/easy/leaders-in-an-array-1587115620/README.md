@@ -39,7 +39,7 @@ Explanation: When an array is sorted in non-increasing order, all elements are l
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T12:11:07.767Z  
+**Submitted:** 2026-11-29T12:12:09.336Z  
 
 ```py
 class Solution:
@@ -49,12 +49,11 @@ class Solution:
         res = []
         res.append(arr[n - 1])
         id = n - 1
-        i = n - 2
-        while i >= 0:
+        for i in range(n - 2,-1,-1):
             if arr[i] >= arr[id]:
                 res.append(arr[i])
                 id = i
-            i -= 1    
+                
         res.reverse()
         return res
 ```
