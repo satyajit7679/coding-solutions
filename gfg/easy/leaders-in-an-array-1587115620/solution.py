@@ -5,11 +5,10 @@ class Solution:
         res = []
         res.append(arr[n - 1])
         id = n - 1
-        i = n - 2
-        while i >= 0:
+        for i in range(n - 2,-1,-1):
             if arr[i] >= arr[id]:
                 res.append(arr[i])
                 id = i
-            i -= 1    
+                
         res.reverse()
         return res
