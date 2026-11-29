@@ -8,6 +8,8 @@ Given an integer array `nums`, rotate the array to the right by `k` steps, where
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -49,9 +51,9 @@ rotate 2 steps to the right: [3,99,-1,-100]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 125 ms (beats 33.31%)  
-**Memory:** 35.1 MB (beats 38.46%)  
-**Submitted:** 2026-09-23T15:03:48.823Z  
+**Runtime:** 0 ms  
+**Memory:** 19.1 MB  
+**Submitted:** 2026-11-29T05:06:31.012Z  
 
 ```py
 class Solution:
@@ -59,20 +61,17 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        def reverseNums(nums,low,high):
-            while low < high:
-                nums[low],nums[high] = nums[high],nums[low]
-                low += 1
-                high -= 1
-            return nums
-
         n = len(nums)
         k = k % n
+        for j in range(k):
+            last = nums[n - 1]
+            i = n - 1
+            while i > 0:
+                nums[i] = nums[i - 1]
+                i -= 1
 
-        reverseNums(nums,0,n - 1)
-        reverseNums(nums,0,k - 1)
-        reverseNums(nums,k,n - 1)
-        
+            nums[0] = last
+
         
 ```
 
