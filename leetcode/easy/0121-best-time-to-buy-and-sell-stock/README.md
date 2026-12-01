@@ -12,6 +12,8 @@ Return  *the maximum profit you can achieve from this transaction*. If you canno
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -41,21 +43,24 @@ Explanation: In this case, no transactions are done and the max profit = 0.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 51 ms (beats 51.86%)  
-**Memory:** 28.6 MB (beats 43.32%)  
-**Submitted:** 2026-09-30T14:10:58.121Z  
+**Runtime:** 77 ms (beats 10.20%)  
+**Memory:** 28.8 MB (beats 20.66%)  
+**Submitted:** 2026-12-01T11:32:34.620Z  
 
 ```py
 class Solution:
-    def maxProfit(self, arr: List[int]) -> int:
-        buy = arr[0]
+    def maxProfit(self, prices: list[int]) -> int:
         res = 0
-        for i in range(1,len(arr)):
-            if arr[i] < buy:
-                buy = arr[i]
-            profit = arr[i] - buy
-            res = max(res,profit)
-        return res
+        b = float('inf')
+        p = 0
+        for i in range(len(prices)):
+            b = min(prices[i],b)
+            if b <= prices[i]:
+                p = prices[i] - b
+                res = max(res,p)
+
+        return res 
+        
 ```
 
 ---
