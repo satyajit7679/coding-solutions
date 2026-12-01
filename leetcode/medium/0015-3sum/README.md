@@ -54,42 +54,42 @@ Explanation: The only possible triplet sums up to 0.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 672 ms (beats 33.72%)  
-**Memory:** 22 MB (beats 89.13%)  
-**Submitted:** 2026-11-20T06:38:46.311Z  
+**Runtime:** 583 ms (beats 72.97%)  
+**Memory:** 22.2 MB (beats 50.58%)  
+**Submitted:** 2026-12-01T15:10:09.807Z  
 
 ```py
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
         nums.sort()
         res = []
-
         for i in range(len(nums) - 2):
-            if nums[i] == nums[i - 1] and i > 0:
+            if i > 0 and nums[i] == nums[i - 1]:
                 continue
-            
-            left = i + 1
-            right = len(nums) - 1
-            while left < right:
-                s = nums[i] + nums[left] + nums[right]
-
+            low = i + 1
+            high = len(nums) - 1
+            while low < high:
+                s = nums[i] + nums[low] + nums[high]
                 if s == 0:
-                    res.append([nums[i],nums[left],nums[right]])
-                    left += 1
-                    right -= 1
-                    while nums[left] == nums[left - 1] and left < right:
-                        left += 1
-                    
-                    while nums[right] == nums[right + 1] and left < right:
-                        right -= 1
+                    res. append([nums[i],nums[low],nums[high]])
+                    while low < high and nums[low] == nums[low + 1]:
+                        low += 1
+
+                    while low < high and nums[high] == nums[high - 1]:
+                        high -= 1
+
+                    low += 1
+                    high -= 1
 
                 elif s < 0:
-                    left += 1
+                    low += 1
                 else:
-                    right -= 1
+                    high -= 1
 
         return res
-
+                
+                
+        
 ```
 
 ---
