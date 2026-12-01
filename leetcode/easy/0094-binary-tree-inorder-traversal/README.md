@@ -51,8 +51,8 @@ Given the `root` of a binary tree, return  *the inorder traversal of its nodes' 
 
 **Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 19.2 MB (beats 76.65%)  
-**Submitted:** 2026-11-20T15:27:40.104Z  
+**Memory:** 19.3 MB (beats 39.26%)  
+**Submitted:** 2026-12-01T05:51:48.784Z  
 
 ```py
 # Definition for a binary tree node.
@@ -64,19 +64,14 @@ Given the `root` of a binary tree, return  *the inorder traversal of its nodes' 
 class Solution:
     def inorderTraversal(self, root: TreeNode | None) -> list[int]:
         res = []
-        def inorder(root):
+        def inOrder(root):
             if root == None:
                 return
-
-            inorder(root.left)
+            inOrder(root.left)
             res.append(root.val)
-            inorder(root.right)
-
-        inorder(root)
-        
+            inOrder(root.right)
+        inOrder(root)
         return res
-
-        
 ```
 
 ---
