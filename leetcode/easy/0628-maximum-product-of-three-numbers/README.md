@@ -52,9 +52,9 @@ The only three numbers are -1, -2, and -3, so the maximum product is `(-1)  *(-2
 ## Solution
 
 **Language:** Python  
-**Runtime:** 21 ms (beats 50.82%)  
-**Memory:** 20.3 MB (beats 36.24%)  
-**Submitted:** 2026-12-01T12:18:41.766Z  
+**Runtime:** 0 ms  
+**Memory:** 18.9 MB  
+**Submitted:** 2026-12-01T12:18:46.912Z  
 
 ```py
 class Solution:
