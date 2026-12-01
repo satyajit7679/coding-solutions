@@ -1,10 +1,13 @@
 class Solution:
-    def maxProfit(self, arr: List[int]) -> int:
-        buy = arr[0]
+    def maxProfit(self, prices: list[int]) -> int:
         res = 0
-        for i in range(1,len(arr)):
-            if arr[i] < buy:
-                buy = arr[i]
-            profit = arr[i] - buy
-            res = max(res,profit)
-        return res
+        b = float('inf')
+        p = 0
+        for i in range(len(prices)):
+            b = min(prices[i],b)
+            if b <= prices[i]:
+                p = prices[i] - b
+                res = max(res,p)
+
+        return res 
+        
