@@ -7,16 +7,11 @@
 class Solution:
     def inorderTraversal(self, root: TreeNode | None) -> list[int]:
         res = []
-        def inorder(root):
+        def inOrder(root):
             if root == None:
                 return
-
-            inorder(root.left)
+            inOrder(root.left)
             res.append(root.val)
-            inorder(root.right)
-
-        inorder(root)
-        
+            inOrder(root.right)
+        inOrder(root)
         return res
-
-        
