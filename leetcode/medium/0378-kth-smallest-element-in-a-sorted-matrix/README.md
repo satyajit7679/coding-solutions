@@ -12,6 +12,8 @@ You must find a solution with a memory complexity better than `O(n2)`.
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -49,40 +51,40 @@ Output: -5
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 22.8 MB (beats 68.82%)  
-**Submitted:** 2026-09-14T17:05:20.368Z  
+**Runtime:** 1 ms (beats 87.67%)  
+**Memory:** 22.9 MB (beats 62.77%)  
+**Submitted:** 2026-12-03T06:40:30.966Z  
 
 ```py
 class Solution:
-    def fun(self,matrix,m,n,guess):
-        row = n - 1
-        col = 0
-        count = 0
-        while row >= 0 and col < m:
-            if matrix[row][col] <= guess:
-                count = count + row + 1 
-                col += 1
-            else:
-                row -= 1
-        
-        return count
-    def kthSmallest(self, matrix: List[List[int]], k: int) -> int:
+    def kthSmallest(self, matrix: list[list[int]], k: int) -> int:
+        def fun(guess):
+            col = 0
+            row = n - 1
+            count = 0
+            while row >= 0 and col < m:
+                if matrix[row][col] <= guess:
+                    count = count + row + 1
+                    col += 1
+                else:
+                    row -= 1
+            return count
+                    
         n = len(matrix)
         m = len(matrix[0])
         low = matrix[0][0]
-        high = matrix[n-1][m-1]
+        high = matrix[n - 1][m - 1]
         res = -1
         while low <= high:
             guess = (low + high) // 2
-            ans = self.fun(matrix,m,n,guess)
+            ans = fun(guess)
             if ans < k:
                 low = guess + 1
             else:
                 res = guess
-                high = guess - 1 
-        
+                high = guess - 1
         return res
+
 ```
 
 ---
