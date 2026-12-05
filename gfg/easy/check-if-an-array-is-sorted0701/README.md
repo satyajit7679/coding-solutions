@@ -25,24 +25,23 @@ Explanation: The given array is not sorted.
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-10-03T11:15:04.727Z  
+**Submitted:** 2026-12-05T17:47:09.984Z  
 
 ```py
 class Solution:
     def isSorted(self, arr):
         # code here
-        return self.fun(arr,0,len(arr))    
-        
-    def fun(self,arr,i,n):
-        if i >= n - 1:
-            return True
-        
-        
-        if arr[i] > arr[i+1]:
-            return False
+        def check(arr,low,high):
+            if high >= len(arr):
+                return True
+                
+            if arr[low] > arr[high]:
+                return False
+                
+            return check(arr,low + 1,high + 1)
             
-        return self.fun(arr,i+1,n)
-
+        return check(arr,0,1)
+        
 ```
 
 ---
