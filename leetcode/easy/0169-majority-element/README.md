@@ -44,29 +44,28 @@ Output: 2
 ## Solution
 
 **Language:** Python  
-**Runtime:** 28 ms (beats 13.69%)  
-**Memory:** 21.5 MB (beats 38.25%)  
-**Submitted:** 2026-12-07T11:07:47.433Z  
+**Runtime:** 11 ms (beats 58.14%)  
+**Memory:** 21.6 MB (beats 14.80%)  
+**Submitted:** 2026-12-07T11:11:40.282Z  
 
 ```py
+
 class Solution:
     def majorityElement(self, nums: list[int]) -> int:
-        freq = {}
-        max_ele = 0
-        
+        ele = 0
+        count = 0
+
         for i in range(len(nums)):
-            if nums[i] in freq:
-                freq[nums[i]] += 1
+            if count == 0:
+                ele = nums[i]
+
+            if ele == nums[i]:
+                count += 1
             else:
-                freq[nums[i]] = 1
+                count -= 1
 
-        for i in freq:
-            if freq[i] > max_ele:
-                max_ele = freq[i]
-                res = i
+        return ele
 
-        return res
-        
 ```
 
 ---
