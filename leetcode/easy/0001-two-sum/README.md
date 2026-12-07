@@ -12,6 +12,8 @@ You can return the answer in any order.
 
  
 
+Original
+Python3
  **Example 1:** 
 
  **Input:**  `nums = [2,7,11,15], target = 9`
@@ -58,27 +60,21 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** Python  
-**Runtime:** 1 ms (beats 63.78%)  
-**Memory:** 20.3 MB (beats 61.90%)  
-**Submitted:** 2026-11-06T09:48:31.613Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 20.4 MB (beats 41.92%)  
+**Submitted:** 2026-12-07T11:03:25.082Z  
 
 ```py
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-
         freq = {}
-
+        need = 0
         for i in range(len(nums)):
             need = target - nums[i]
-
             if need in freq:
                 return [freq[need],i]
-
-            freq[nums[i]] = i
-
-        return []
-
-
+            else:
+                freq[nums[i]] = i 
         
 ```
 
