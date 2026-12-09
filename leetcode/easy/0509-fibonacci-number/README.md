@@ -54,20 +54,26 @@ Explanation: F(4) = F(3) + F(2) = 2 + 1 = 3.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 349 ms (beats 5.27%)  
-**Memory:** 19 MB (beats 80.85%)  
-**Submitted:** 2026-12-05T14:52:15.959Z  
+**Runtime:** 48 ms (beats 58.29%)  
+**Memory:** 19 MB (beats 51.38%)  
+**Submitted:** 2026-12-09T09:57:59.663Z  
 
 ```py
 class Solution:
     def fib(self, n: int) -> int:
-        def fibo(n):
-            if n == 0 or n == 1:
-                return n
-            return fibo(n - 1) + fibo(n - 2)
+        dp = [0]*(n + 1)
+        def fun(n):
+
+            if n >= 1:
+                dp[1] = 1
+
+            for i in range(2,(n + 1)):
+                dp[i] = dp[i - 1] + dp[i - 2]
+
+            return dp[n]
+
+        return fun(n)
         
-        return fibo(n)
-            
 ```
 
 ---
