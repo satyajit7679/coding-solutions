@@ -44,29 +44,24 @@ Explanation: There are three ways to climb to the top.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 1 ms (beats 6.92%)  
-**Memory:** 18.9 MB (beats 98.92%)  
-**Submitted:** 2026-12-06T09:57:34.262Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 19 MB (beats 83.73%)  
+**Submitted:** 2026-12-09T12:53:05.200Z  
 
 ```py
 class Solution:
     def climbStairs(self, n: int) -> int:
         dp = [0] * (n + 1)
-        def stairs(n):
+        def fun(n):
             dp[0] = 1
-
             if n >= 1:
                 dp[1] = 1
-
+                
             for i in range(2,(n + 1)):
                 dp[i] = dp[i - 1] + dp[i - 2]
 
             return dp[n]
-
-        return stairs(n)
-
-
-        
+        return fun(n)
         
 ```
 
